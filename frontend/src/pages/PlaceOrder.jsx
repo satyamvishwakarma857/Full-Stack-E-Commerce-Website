@@ -58,71 +58,71 @@ const PlaceOrder = () => {
 
     const onSubmitHandler = async (event) => {
         event.preventDefault()
-        // try {
+        try {
 
-        //     let orderItems = []
+            let orderItems = []
 
-        //     for (const items in cartItems) {
-        //         for (const item in cartItems[items]) {
-        //             if (cartItems[items][item] > 0) {
-        //                 const itemInfo = structuredClone(products.find(product => product._id === items))
-        //                 if (itemInfo) {
-        //                     itemInfo.size = item
-        //                     itemInfo.quantity = cartItems[items][item]
-        //                     orderItems.push(itemInfo)
-        //                 }
-        //             }
-        //         }
-        //     }
+            for (const items in cartItems) {
+                for (const item in cartItems[items]) {
+                    if (cartItems[items][item] > 0) {
+                        const itemInfo = structuredClone(products.find(product => product._id === items))
+                        if (itemInfo) {
+                            itemInfo.size = item
+                            itemInfo.quantity = cartItems[items][item]
+                            orderItems.push(itemInfo)
+                        }
+                    }
+                }
+            }
 
-        //     let orderData = {
-        //         address: formData,
-        //         items: orderItems,
-        //         amount: getCartAmount() + delivery_fee
-        //     }
+            let orderData = {
+                address: formData,
+                items: orderItems,
+                amount: getCartAmount() + delivery_fee
+            }
             
 
-        //     switch (method) {
+            switch (method) {
 
-        //         // API Calls for COD
-        //         case 'cod':
-        //             const response = await axios.post(backendUrl + '/api/order/place',orderData,{headers:{token}})
-        //             if (response.data.success) {
-        //                 setCartItems({})
-        //                 navigate('/orders')
-        //             } else {
-        //                 toast.error(response.data.message)
-        //             }
-        //             break;
+                // API Calls for COD
+                case 'cod':
+                    const response = await axios.post(backendUrl + '/api/order/place',orderData,{headers:{token}})
+                    if (response.data.success) {
+                        setCartItems({})
+                        navigate('/orders')
+                    } else {
+                        toast.error(response.data.message)
+                    }
+                    break;
 
-        //         case 'stripe':
-        //             const responseStripe = await axios.post(backendUrl + '/api/order/stripe',orderData,{headers:{token}})
-        //             if (responseStripe.data.success) {
-        //                 const {session_url} = responseStripe.data
-        //                 window.location.replace(session_url)
-        //             } else {
-        //                 toast.error(responseStripe.data.message)
-        //             }
-        //             break;
+                case 'stripe':
+                    const responseStripe = await axios.post(backendUrl + '/api/order/stripe',orderData,{headers:{token}})
+                    if (responseStripe.data.success) {
+                        const {session_url} = responseStripe.data
+                        window.location.replace(session_url)
+                    } else {
+                        toast.error(responseStripe.data.message)
+                    }
+                    break;
 
-        //         case 'razorpay':
+                case 'razorpay':
 
-        //             const responseRazorpay = await axios.post(backendUrl + '/api/order/razorpay', orderData, {headers:{token}})
-        //             if (responseRazorpay.data.success) {
-        //                 initPay(responseRazorpay.data.order)
-        //             }
+                    const responseRazorpay = await axios.post(backendUrl + '/api/order/razorpay', orderData, {headers:{token}})
+                    if (responseRazorpay.data.success) {
+                        initPay(responseRazorpay.data.order)
+                    }
 
-        //             break;
+                    break;
 
-        //         default:
-        //             break;
-        //     }
+                default:
+                    break;
+            }
 
 
-        // } catch (error) {
-        //     console.log(error)
-        //     toast.error(error.message)
-        // }
+        } catch (error) {
+            console.log(error)
+            toast.error(error.message)
+        }
     }
 
 

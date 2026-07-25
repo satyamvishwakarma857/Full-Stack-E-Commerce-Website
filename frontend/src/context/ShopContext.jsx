@@ -7,6 +7,8 @@ export const ShopContext = createContext();
 
 const ShopContextProvider = (props) => {
 
+   
+
     const currency = '$';
     const delivery_fee = 10;
     const backendUrl = import.meta.env.VITE_BACKEND_URL
@@ -16,6 +18,8 @@ const ShopContextProvider = (props) => {
     const [products, setProducts] = useState([]);
     const [token, setToken] = useState('')
     const navigate = useNavigate();
+     const[disabled,setDisabled] = useState(false);
+
 
 
     const addToCart = async (itemId, size) => {
@@ -25,31 +29,41 @@ const ShopContextProvider = (props) => {
             return;
         }
 
-        let cartData = structuredClone(cartItems);
+        // let cartData = structuredClone(cartItems);
 
-        if (cartData[itemId]) {
-            if (cartData[itemId][size]) {
-                cartData[itemId][size] += 1;
-            }
-            else {
-                cartData[itemId][size] = 1;
-            }
-        }
-        else {
-            cartData[itemId] = {};
-            cartData[itemId][size] = 1;
-        }
-        setCartItems(cartData);
+        // if (cartData[itemId]) {
+        //     if (cartData[itemId][size]) {
+        //         cartData[itemId][size] += 1;
+        //     }
+        //     else {
+        //         cartData[itemId][size] = 1;
+        //     }
+        // }
+        // else {
+        //     cartData[itemId] = {};
+        //     cartData[itemId][size] = 1;
+        // }
+        // setCartItems(cartData);
 
         if (token) {
             try {
 
                 await axios.post(backendUrl + '/api/cart/add', { itemId, size }, { headers: { token } })
+                getUserCart(token  )
+                
 
             } catch (error) {
                 console.log(error)
                 toast.error(error.message)
             }
+        }
+        else{
+            toast.error('Login to add items to cart')
+            
+   
+        setDisabled(true);
+    
+    setTimeout(()=>{setDisabled(false)},5000)
         }
 
     }
@@ -82,6 +96,7 @@ const ShopContextProvider = (props) => {
             try {
 
                 await axios.post(backendUrl + '/api/cart/update', { itemId, size, quantity }, { headers: { token } })
+                
 
             } catch (error) {
                 console.log(error)
@@ -157,7 +172,7 @@ const ShopContextProvider = (props) => {
         cartItems, addToCart,setCartItems,
         getCartCount, updateQuantity,
         getCartAmount, navigate, backendUrl,
-        setToken, token
+        setToken, token,disabled
     }
 
     return (
